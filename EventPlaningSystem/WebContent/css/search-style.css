@@ -1,0 +1,214 @@
+@charset "ISO-8859-1";
+/* Create css variables */
+:root{
+    --container-bg-color: #333;
+    --left-bg-color: rgba(233,39,39,0.7);
+    --left-button-hover-color: rgba(161,11,11, 0.3);
+    --right-bg-color: rgba(43,43,43,0.8);
+    --right-button-hover-color:rgba(92,92,92,0.3);
+    --hover-width:75%;
+    --other-width:25%;
+    --speed:1000ms;
+}
+
+html, body{
+    padding:0;
+    margin:0;
+    width:100%;
+    height:100%;
+    overflow-x: hidden;
+}
+
+/* nav bar */
+.navbar{
+    background-color: rgb(0, 0, 0);
+    overflow: hidden;
+    height: 55px;
+}
+
+.navbar a{
+    float: left;
+    display:block;
+    color: rgb(245, 244, 244);
+    text-align: center;
+    padding: 5px 16px;
+    text-decoration: none;
+    font-size: 17px;
+}
+
+.navbar ul{
+    padding: 0px 0 10px 40px;
+    list-style: none;
+}
+
+.navbar a:hover{
+    background-color: #fff;
+    color: #000;
+}
+
+.side-nav{
+    height: 100%;
+    width:0;
+    position:fixed;
+    z-index: 1;
+    top:0;
+    left:0;
+    background-color: #111;
+    opacity: 0.8;
+    overflow-x: hidden;
+    padding-top: 60px;
+    transition:1s;
+}
+
+.side-nav a{
+    padding: 10px 10px 10px 30px;
+    text-decoration: none;
+    font-size: 25px;
+    color: #ccc;
+    display: block;
+    transition: 0.8s;
+}
+
+.side-nav a:hover{
+    color: #fff;
+}
+
+.side-nav .btn-close{
+    position: absolute;
+    top:0;
+    right:22px;
+    font-size: 30px;
+    margin-left:50px;
+}
+
+
+@media(max-width:600px){
+    .navbar-nav{display: none}
+    
+}
+
+@media(min-width:600px){
+    .open-slide{display:none}
+}
+/* nav bar end */
+h1{
+    font-size:4rem;
+    color: #fff;
+    position: absolute;
+    left:50%;
+    top:20%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.button{
+    display: block;
+    position: absolute;
+    left:50%;
+    top:40%;
+    height: 2.5rem;
+    padding-top: 1.3rem;
+    width:15rem;
+    text-align: center;
+    color:#fff;
+    border:#fff solid 0.3rem;
+    font-weight:bold;
+    text-transform: uppercase;
+    text-decoration: none;
+    transform: translateX(-50%);
+}
+
+.split.left .button:hover{
+    background-color: var(--left-button-hover-color);
+    border-color: var(--left-button-hover-color);
+}
+
+.split.right .button:hover{
+    background-color: var(--right-button-hover-color);
+    border-color: var(--right-button-hover-color);
+}
+
+.container{
+    position:relative;
+    width:100%;
+    height:100%;
+    background: var(--container-bg-color);
+}
+
+.split{
+    position: absolute;
+    width: 50%;
+    height:100%;
+    overflow: hidden;
+}
+
+.split.left{
+    left:0;
+    background: url('../img/test.jpg') center center no-repeat;
+    background-size: cover;
+}
+
+.split.left:before{
+    position: absolute;
+    content:"";
+    width:100%;
+    height:100%;
+    background: var(--left-bg-color);
+}
+
+.split.right{
+    right:0;
+    background: url('../img/img3.jpg') center center no-repeat;
+    background-size: cover;
+}
+
+.split.right:before{
+    position: absolute;
+    content:"";
+    width:100%;
+    height:100%;
+    background: var(--right-bg-color);
+}
+
+.split.left, .split.right, .split.right:before, .split.left:before{
+    transition: var(--speed) all ease-in-out;
+}
+
+.hover-left .left{
+    width: var(--hover-width);
+}
+
+.hover-left .right{
+    width: var(--other-width);
+}
+
+.hover-left .right:before{
+    z-index:2;
+}
+
+.hover-right .right{
+    width: var(--hover-width);
+}
+
+.hover-right .left{
+    width: var(--other-width);
+}
+
+.hover-right .left:before{
+    z-index:2;
+}
+
+@media(max-width:800px){
+    h1{
+        font-size: 2rem;
+    }
+    .button{
+        width:12rem;
+    }
+}
+
+@media(max-height:700px){
+    .button{
+        top:70%;
+    }
+}

@@ -1,0 +1,36 @@
+# Compiled class files
+*.class
+
+# Log files
+*.log
+
+# Eclipse project files
+.settings/
+.project
+.classpath
+
+# Build directories
+build/
+
+# Tomcat configuration files
+Servers/
+
+# IDE-specific files
+*.iml
+.idea/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Node modules (if applicable)
+node_modules/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Generated files
+*.war
+*.jar
